@@ -10,13 +10,16 @@
   body { margin: 0; color: var(--ink); background: var(--paper); font: 15px/1.5 Georgia, serif; }
   button, input, select, textarea { font: inherit; }
   .app { display: flex; min-height: 100vh; }
-  aside { width: 245px; padding: 32px 22px; background: #173b2b; color: #f4f7ee; }
+  aside { width: 245px; padding: 32px 22px; background: #173b2b; color: #f4f7ee; position: relative; }
   .brand { margin: 0 0 48px; font: 700 25px/1.1 Georgia, serif; letter-spacing: -.5px; }
   .brand span { display: block; margin-top: 7px; color: #a7d6b4; font: 12px Arial, sans-serif; letter-spacing: 1.7px; text-transform: uppercase; }
   nav button { display: block; width: 100%; padding: 11px 12px; border: 0; border-radius: 3px; color: #d6e8da; background: transparent; text-align: left; cursor: pointer; }
   nav button.active, nav button:hover { color: #173b2b; background: #d9efdf; }
-  .profile { position: absolute; bottom: 28px; font: 13px Arial, sans-serif; color: #b9d2be; }
-  .profile strong { display: block; margin-bottom: 3px; color: white; }
+  .profile-box { margin-top: 40px; padding-top: 18px; border-top: 1px solid #2b5340; font: 13px Arial, sans-serif; color: #b9d2be; }
+  .profile-box strong { display: block; margin-bottom: 3px; color: white; }
+  .profile-box small { display:block; margin-bottom: 10px; }
+  #sign-out { width: 100%; padding: 8px 10px; border: 1px solid #3d6a53; border-radius: 3px; background: transparent; color: #d6e8da; cursor: pointer; }
+  #sign-out:hover { background: #1f4635; }
   main { width: min(900px, 100%); padding: 56px clamp(24px, 6vw, 76px); }
   .eyebrow { margin: 0 0 8px; color: var(--orange); font: 700 11px Arial, sans-serif; letter-spacing: 1.7px; text-transform: uppercase; }
   h1 { margin: 0; font-size: clamp(30px, 4vw, 43px); line-height: 1.1; letter-spacing: -1px; }
@@ -27,17 +30,19 @@
   .listing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .listing, .booking { padding: 21px; border: 1px solid var(--line); background: white; }
   .listing h2, .booking h2 { margin: 8px 0 14px; font-size: 20px; }
+  .listing-desc { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .listing-slots { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
   .tag { display: inline-block; color: var(--green); font: 700 10px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
   .rate { margin: 0; font: 700 22px Arial, sans-serif; }
   .rate small { color: var(--muted); font-size: 12px; font-weight: 400; }
   .status { float: right; padding: 4px 7px; color: var(--green); background: var(--mint); font: 700 10px Arial, sans-serif; text-transform: uppercase; }
-  .empty { padding: 36px; border: 1px dashed #b9c6b9; color: var(--muted); text-align: center; background: white; }
+  .empty { padding: 36px; border: 1px dashed #b9c6b9; color: var(--muted); text-align: center; background: white; grid-column: 1 / -1; }
   form { max-width: 650px; padding: 26px; border: 1px solid var(--line); background: white; }
   .field { margin-bottom: 20px; }
   label { display: block; margin-bottom: 7px; font: 700 12px Arial, sans-serif; }
   input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #cbd6ca; border-radius: 2px; color: var(--ink); background: #fcfdf9; }
   textarea { min-height: 100px; resize: vertical; }
-  .availability-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+  .availability-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px; }
   .secondary, .primary { padding: 11px 16px; border: 0; border-radius: 2px; cursor: pointer; }
   .primary { color: white; background: var(--green); }
   .secondary { margin-top: 8px; color: var(--green); background: var(--mint); }
@@ -54,59 +59,102 @@
   .booking-actions { flex-shrink: 0; display: flex; gap: 8px; }
   .booking-actions button { margin: 0; }
   .decline { color: #963523; background: #fff1ed; }
-  @media (max-width: 650px) { .app { display: block; } aside { width: 100%; padding: 20px 22px; } .brand { margin: 0 0 20px; } nav { display: flex; gap: 4px; } nav button { text-align: center; } .profile { display: none; } main { padding: 34px 20px; } .booking { align-items: flex-start; flex-direction: column; } }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 32px; }
+  .stat-card { padding: 20px; border: 1px solid var(--line); background: white; }
+  .stat-card .stat-label { margin: 0 0 6px; color: var(--muted); font: 700 11px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+  .stat-card .stat-value { margin: 0; font: 700 30px Arial, sans-serif; color: var(--green); }
+  /* auth screen */
+  .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #173b2b; padding: 24px; }
+  .auth-card { width: 100%; max-width: 400px; padding: 36px 32px; background: white; border-radius: 4px; }
+  .auth-card .brand { color: var(--ink); margin-bottom: 6px; }
+  .auth-card .brand span { color: var(--green); }
+  .auth-card h2 { margin: 24px 0 4px; font-size: 22px; }
+  .auth-card .intro { margin: 0 0 20px; }
+  #auth-toggle { display: block; margin-top: 16px; width: 100%; text-align: center; background: none; border: 0; color: var(--green); cursor: pointer; text-decoration: underline; padding: 6px; }
+  @media (max-width: 650px) { .app { display: block; } aside { width: 100%; padding: 20px 22px; } .brand { margin: 0 0 20px; } nav { display: flex; gap: 4px; } nav button { text-align: center; } .profile-box { display: none; } main { padding: 34px 20px; } .booking { align-items: flex-start; flex-direction: column; } }
 </style>
 </head>
 <body>
-<div class="app">
+
+<div id="auth-view" class="auth-screen">
+  <div class="auth-card">
+    <p class="brand">TaskLocal<span>Provider workspace</span></p>
+    <h2 id="auth-title">Provider sign in</h2>
+    <p class="intro">Manage your services, availability, and bookings.</p>
+    <div id="auth-error" class="error-box" hidden></div>
+    <form id="auth-form" data-mode="signin" novalidate>
+      <div class="field"><label for="auth-email">Email</label><input id="auth-email" type="email" autocomplete="email" required /></div>
+      <div class="field"><label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" required minlength="6" /></div>
+      <button id="auth-submit" class="primary" type="submit" style="width:100%;">Sign in</button>
+    </form>
+    <button id="auth-toggle" type="button">New provider? Create an account</button>
+  </div>
+</div>
+
+<div id="app-root" class="app" hidden>
   <aside>
     <p class="brand">TaskLocal<span>Provider workspace</span></p>
     <nav aria-label="Main navigation">
-      <button class="active" data-view="listings">My Listings</button>
-      <button data-view="create">Create Listing</button>
-      <button data-view="bookings">Bookings <span id="pending-count"></span></button>
+      <button data-view="profile">Profile</button>
+      <button data-view="listings">My Services</button>
+      <button data-view="create">Add / Edit Service</button>
+      <button data-view="bookings">Requests <span id="pending-count"></span></button>
+      <button data-view="earnings">Reviews &amp; Earnings</button>
     </nav>
-    <p class="profile"><strong>Alex Morgan</strong>Independent provider</p>
+    <div class="profile-box">
+      <strong id="sidebar-name">&nbsp;</strong>
+      <small id="sidebar-id">&nbsp;</small>
+      <button id="sign-out" type="button">Sign out</button>
+    </div>
   </aside>
   <main>
-    <section id="listings-view" class="view visible">
-      <p class="eyebrow">Your services</p><h1>My Listings</h1><p class="intro">Keep your services clear, current, and easy to book.</p>
+
+    <section id="profile-view" class="view">
+      <p class="eyebrow">Your account</p><h1>Provider Profile</h1><p class="intro">This is what customers and TaskLocal see about you.</p>
+      <form id="profile-form" novalidate>
+        <div class="field"><label>Provider ID</label><input id="profile-id-display" type="text" disabled /></div>
+        <div class="field"><label for="profile-display-name">Display name</label><input id="profile-display-name" type="text" placeholder="Alex Morgan" /></div>
+        <div class="field"><label for="profile-email">Contact email</label><input id="profile-email" type="email" /></div>
+        <div class="field"><label for="profile-bio">Bio</label><textarea id="profile-bio" placeholder="Tell customers about your experience"></textarea></div>
+        <div class="form-actions"><span id="profile-success" class="success-box" hidden>Profile saved.</span><button class="primary" type="submit">Save profile</button></div>
+      </form>
+    </section>
+
+    <section id="listings-view" class="view">
+      <p class="eyebrow">Your services</p><h1>My Services</h1><p class="intro">Keep your services clear, current, and easy to book.</p>
       <div id="listing-grid" class="listing-grid"></div>
     </section>
+
     <section id="create-view" class="view">
-      <p class="eyebrow">Add a service</p><h1>Create Listing</h1><p class="intro">Tell customers what you do best.</p>
+      <p id="form-title-eyebrow" class="eyebrow">Add a service</p><h1 id="form-title-h1">Create Listing</h1><p class="intro">Tell customers what you do best, and set your availability.</p>
       <form id="listing-form" novalidate>
         <div id="form-errors" class="error-box" hidden><strong>Check the following:</strong><ul></ul></div>
         <div class="field"><label for="service_type">Service category</label><select id="service_type"><option value="">Select a category</option><option value="cleaning">Cleaning</option><option value="handyman">Handyman</option><option value="moving">Moving</option><option value="custom">Custom</option></select></div>
         <div class="field"><label for="title">Title</label><input id="title" type="text" placeholder="Deep apartment cleaning" /></div>
         <div class="field"><label for="description">Description</label><textarea id="description" placeholder="What will customers get?"></textarea></div>
         <div class="field"><label for="hourly_rate">Hourly rate</label><input id="hourly_rate" type="number" min="0.01" step="0.01" placeholder="45.00" /></div>
-        <div class="field"><label>Availability</label><div id="availability-list"><div class="availability-row"><input class="avail-date" type="date" aria-label="Availability date" /><input class="avail-time" type="time" aria-label="Availability time" /><button class="secondary remove-slot" type="button" aria-label="Remove availability">-</button></div></div><button id="add-slot" class="secondary" type="button">+ Add another time</button></div>
-        <div class="form-actions"><span id="success-message" class="success-box" hidden>Listing created successfully.</span><button class="primary" type="submit">Create listing</button></div>
+        <div class="field"><label>Availability</label><div id="availability-list"></div><button id="add-slot" class="secondary" type="button">+ Add another time</button></div>
+        <div class="form-actions"><span id="success-message" class="success-box" hidden>Listing saved successfully.</span><button class="primary" type="submit">Save listing</button></div>
       </form>
     </section>
+
     <section id="bookings-view" class="view">
       <p class="eyebrow">Customer requests</p><h1>Bookings</h1><p class="intro">Review and respond to requests for your services.</p><div id="booking-list" class="booking-list"></div>
     </section>
+
+    <section id="earnings-view" class="view">
+      <p class="eyebrow">Your performance</p><h1>Reviews &amp; Earnings</h1><p class="intro">Track completed jobs, ratings, and total earnings.</p>
+      <div class="stat-grid">
+        <div class="stat-card"><p class="stat-label">Total earnings</p><p class="stat-value" id="earnings-total">$0.00</p></div>
+        <div class="stat-card"><p class="stat-label">Completed jobs</p><p class="stat-value" id="earnings-jobs">0</p></div>
+        <div class="stat-card"><p class="stat-label">Average rating</p><p class="stat-value" id="earnings-rating">—</p></div>
+      </div>
+      <div id="review-list" class="booking-list"></div>
+    </section>
+
   </main>
 </div>
-<script>
-const SERVICE_CATEGORIES = ["cleaning", "handyman", "moving", "custom"];
-const PROVIDER_ID = "prov_88301";
-let listings = [{ listing_id: "lst_482913", provider_id: PROVIDER_ID, title: "Deep Apartment Cleaning", service_type: "cleaning", description: "A detailed reset for kitchens, bathrooms, and living spaces.", hourly_rate: 45, availability_slots: ["2026-08-20T09:00:00Z"] }];
-let bookings = [{ booking_id: "bkg_10932", title: "Move-out clean", customer: "Jamie R.", booking_status: "pending", date: "Aug 28, 2026" }, { booking_id: "bkg_10918", title: "Kitchen cabinet repair", customer: "Priya S.", booking_status: "confirmed", date: "Aug 26, 2026" }, { booking_id: "bkg_10877", title: "Two-bedroom move", customer: "Chris T.", booking_status: "completed", date: "Aug 18, 2026" }];
-function randomDigits(count) { return Array.from({ length: count }, () => Math.floor(Math.random() * 10)).join(""); }
-function showView(name) { document.querySelectorAll(".view").forEach((view) => view.classList.toggle("visible", view.id === name + "-view")); document.querySelectorAll("nav button").forEach((button) => button.classList.toggle("active", button.dataset.view === name)); }
-function renderListings() { const grid = document.getElementById("listing-grid"); grid.innerHTML = listings.length ? listings.map((listing) => `<article class="listing"><span class="tag">${listing.service_type}</span><span class="status">Active</span><h2>${listing.title}</h2><p class="rate">$${listing.hourly_rate.toFixed(2)} <small>/ hour</small></p></article>`).join("") : '<div class="empty">You have no listings yet.</div>'; }
-function renderBookings() { document.getElementById("pending-count").textContent = bookings.filter((booking) => booking.booking_status === "pending").length || ""; document.getElementById("booking-list").innerHTML = bookings.map((booking) => `<article class="booking"><div><span class="tag">${booking.booking_status}</span><h2>${booking.title}</h2><p>${booking.customer} · ${booking.date}</p></div>${booking.booking_status === "pending" ? `<div class="booking-actions"><button class="primary" data-action="confirm" data-id="${booking.booking_id}">Accept</button><button class="secondary decline" data-action="decline" data-id="${booking.booking_id}">Decline</button></div>` : ""}</article>`).join(""); }
-function getSlots() { return [...document.querySelectorAll(".availability-row")].map((row) => { const date = row.querySelector(".avail-date").value; const time = row.querySelector(".avail-time").value; return date && time ? `${date}T${time}:00Z` : ""; }).filter(Boolean); }
-function validate(data) { const errors = []; if (!SERVICE_CATEGORIES.includes(data.service_type)) errors.push("Choose cleaning, handyman, moving, or custom."); if (!data.title.trim()) errors.push("Title is required."); if (!Number.isFinite(data.hourly_rate) || data.hourly_rate <= 0) errors.push("Hourly rate must be a positive number."); if (!data.availability_slots.length) errors.push("Add at least one availability date and time."); return errors; }
-document.querySelectorAll("nav button").forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
-document.getElementById("add-slot").addEventListener("click", () => { const row = document.querySelector(".availability-row").cloneNode(true); row.querySelectorAll("input").forEach((input) => { input.value = ""; }); document.getElementById("availability-list").appendChild(row); });
-document.getElementById("availability-list").addEventListener("click", (event) => { if (event.target.classList.contains("remove-slot") && document.querySelectorAll(".availability-row").length > 1) event.target.closest(".availability-row").remove(); });
-document.getElementById("listing-form").addEventListener("submit", (event) => { event.preventDefault(); const data = { service_type: document.getElementById("service_type").value, title: document.getElementById("title").value, description: document.getElementById("description").value, hourly_rate: Number(document.getElementById("hourly_rate").value), availability_slots: getSlots() }; const errors = validate(data); const errorBox = document.getElementById("form-errors"); errorBox.querySelector("ul").innerHTML = errors.map((error) => `<li>${error}</li>`).join(""); errorBox.hidden = !errors.length; document.getElementById("success-message").hidden = true; if (errors.length) return; const listing = { listing_id: `lst_${randomDigits(6)}`, provider_id: PROVIDER_ID, title: data.title.trim(), service_type: data.service_type, description: data.description.trim(), hourly_rate: Number(data.hourly_rate.toFixed(2)), availability_slots: data.availability_slots }; listings.push(listing); renderListings(); document.getElementById("success-message").hidden = false; event.target.reset(); showView("listings"); });
-document.getElementById("booking-list").addEventListener("click", (event) => { const action = event.target.dataset.action; if (!action) return; const bookingId = event.target.dataset.id; if (action === "confirm") bookings.find((booking) => booking.booking_id === bookingId).booking_status = "confirmed"; else bookings = bookings.filter((booking) => booking.booking_id !== bookingId); renderBookings(); });
-renderListings(); renderBookings();
-</script>
+
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
